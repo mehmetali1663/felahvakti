@@ -164,7 +164,7 @@ table.az .ek{display:none}table.az td{font-size:19px}table.az .sur{font-size:16p
 </main>
 
 <div id="gz" hidden aria-hidden="true"><svg id="gzs"></svg></div><p id="gzy" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
-<footer><div class="w mut"><p>Ramazan’da imsak ve iftar için oturduğun yerin resmî takvimini ve ezanını esas al.</p><p>Bu site hesap istemez. Seçtiğin şehir yalnızca kendi telefonunda saklanır.</p><p>© 2027 Felah Vakti</p></div></footer>
+<footer><div class="w mut"><p>Ramazan’da imsak ve iftar için oturduğun yerin resmî takvimini ve ezanını esas al.</p><p>Bu site hesap istemez. Seçtiğin şehir yalnızca kendi telefonunda saklanır. Ziyaret sayısını Cloudflare ile, çerez kullanmadan ölçeriz.</p><p>© 2027 Felah Vakti</p></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="kdf"></svg>
 <script src="imsakiye.js"></script><script src="pamuk.js"></script><script src="ogren.js"></script>
@@ -479,4 +479,4 @@ const goster=y=>{for(const s of S)$(s).hidden=s!=y;for(const a of document.query
 const git=()=>{const y=S.includes(location.hash.slice(1))?location.hash.slice(1):'ana';if(y==su)return scrollTo({top:0,behavior:'smooth'});if(y=='ogren')liste();const e=$(su);e.classList.add('git');setTimeout(()=>{e.classList.remove('git');goster(y);if(!az)$(y).animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})},az?0:220)};
 addEventListener('hashchange',git);if(S.includes(location.hash.slice(1)))goster(location.hash.slice(1));else goster('ana');
 sehir();setInterval(tik,1000);baslaK();document.addEventListener('visibilitychange',()=>{if(!document.hidden){ilk=1;tik();ram()}});
-}</script></body></html>
+}</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "85b8099a139d45a88cccda5d7d669351"}'></script><!-- End Cloudflare Web Analytics --></body></html>
