@@ -6,3 +6,4 @@ function times(date,city){const[la,ln]=C[city],j0=Date.parse(date+'T00:00Z')/864
   const at=(alt,dir,h)=>{for(let k=0;k<4;k++){const s=sun(h),a=typeof alt=='function'?alt(s.dec):alt;h=12-s.eq/15+dir*Math.acos((sn(a)-sn(la)*sn(s.dec))/(cs(la)*cs(s.dec)))/R/15}return h};
   const asr=dec=>Math.atan(1/(1+Math.tan(Math.abs(la-dec)*R)))/R;
   return[[at(-18,-1,5),0],[at(-.833,-1,6),-7],[12-sun(12).eq/15,5],[at(asr,1,15),4],[at(-.833,1,18),7],[at(-17,1,19),0]].map(([h,t],i)=>Math.round((h-ln/15+3)*60)+t)}
+if(navigator.standalone===true&&!document.getElementById('tb2')){const s=document.createElement('script');s.src='/yazdir.js';document.body.append(s)}
