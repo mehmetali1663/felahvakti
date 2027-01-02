@@ -1,0 +1,2 @@
+// İlçeler: Diyanet'in 2027 Ramazan vakitleri. araclar/ilce.mjs üretir
+const ILV={"Siverek":{"il":"Şanlıurfa","y":"/imsakiye/sanliurfa/siverek/","k":[37.755,39.317],"v":"9sc2l6pyu0w59rc1l6pzu1w69qc0l6q0u2w79pbzl6q1u3w89obyl6q2u4w99nbwl6q2u5wa9mbvl6q3u7wb9lbul6q4u8wc9kbtl6q5u9wd9jbsl6q6uawe9ibrl6q6ubwf9hbpl6q7ucwg9fbol5q8udwh9ebnl5q9uewi9dbml5q9ufwj9cbkl5qaugwj9bbjl5qbuhwk99bil5qcuiwl98bgl5qcujwm97bfl5qdukwn95bel4qeulwo94bcl4qeumwp93bbl4qfunwq91b9l4qguowr90b8l4qgupws8yb7l3qhuqwt8xb5l3qhurwu8wb4l3qiuswv8ub2l3qiutww"}};
