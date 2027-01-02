@@ -1,0 +1,12 @@
+{
+"small": {"code": "QVN", "sees": "Bugünkü giriş over a large 1, Toplam 1 under it, and 7 pointed shapes at the bottom, 6 low pale ones and 1 tall gold one.", "worst": "the 7 shapes have no day letters under them in this size", "fault": "none"},
+"medium": {"code": "SYB", "sees": "Bugünkü giriş and a large 1 at the left with Dün – and Toplam 1 below, refresh at the top right, 7 pointed shapes over C P P S Ç P C, the last tall and gold.", "worst": "the middle between the number and the chart is rather empty", "fault": "none"},
+"large": {"code": "BSP", "sees": "Siteye bugünkü giriş with a large 1 and refresh, 7 pointed shapes with day names, Cum gold with a 1 over it, then Dün –, Son 7 gün 1, Toplam 1.", "worst": "the area over the six pale days is empty on the first day", "fault": "none"},
+"extraLarge": {"code": "NZF", "sees": "A large 1 under Siteye bugünkü giriş, 7 pointed shapes with day names, 4 rows with Dün –, Son 7 gün 1, 1 Ocak, 1 and Toplam 1, then 28 squares with the last one gold.", "worst": "the 28 squares stop short of the right margin", "fault": "none"},
+"circular": {"code": "WLU", "sees": "The word Site in small letters stands over a bold 1 in the middle of the circle.", "worst": "it does not say that the 1 is for today", "fault": "none"},
+"rectangular": {"code": "KER", "sees": "3 lines at the left edge: Siteye giriş in bold, Bugün 1 and then Toplam 1 under it.", "worst": "the right half of the three lines is empty", "fault": "none"},
+"inline": {"code": "JKZ", "sees": "1 line of bold text that reads Bugün 1 site girişi, centered in the bar.", "worst": "it names no site, only the word site", "fault": "none"},
+"small-dark": {"code": "BQP", "sees": "On very dark green: Bugünkü giriş, a large white 1, Toplam 1, and 6 low gray pointed shapes beside 1 taller gold one.", "worst": "the gray shapes look a little dull on the dark ground", "fault": "none"},
+"large-dark": {"code": "DFL", "sees": "On very dark green: a large 1, 7 pointed shapes with day names, Cum gold with a 1 over it, and the rows Dün –, Son 7 gün 1, Toplam 1.", "worst": "the area over the six gray days is empty on the first day", "fault": "none"},
+"extraWide": {"code": "JPZ", "sees": "At the left a large 1 over 7 pointed shapes, Cum tall and gold; at the right Özet with refresh, 4 rows of values and 28 small squares in 2 rows, the last one gold.", "worst": "the large area over the six pale days is empty on the first day", "fault": "none"}
+}
