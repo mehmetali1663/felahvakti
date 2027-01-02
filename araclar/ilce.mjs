@@ -1,16 +1,20 @@
-// İlçe imsakiye sayfalarını üretir. Çalıştırma: node araclar/ilce.mjs
+// Bütün ilçelerin imsakiye sayfalarını vakit/*.json verisinden üretir. Çalıştırma: node araclar/ilce.mjs
 import fs from 'fs';import path from 'path';
-const K=path.resolve(import.meta.dirname,'..'),oku=f=>fs.readFileSync(path.join(K,f),'utf8'),D=JSON.parse(oku('araclar/ilceler.json'));
+const K=path.resolve(import.meta.dirname,'..'),oku=f=>fs.readFileSync(path.join(K,f),'utf8'),YER=JSON.parse(oku('araclar/ilceler.json')),BAS=38*12;
+const D=[],coz=s=>Array.from({length:29},(_,g)=>Array.from({length:6},(_,j)=>parseInt(s.substr(BAS+g*12+j*2,2),36)+120));
+for(const[il,l]of Object.entries(YER)){const q=JSON.parse(oku(`vakit/${il}.json`));l.forEach(([slug,la,ln,id],i)=>{const[ad,x,k]=q.ilce[i];if(k!=slug)throw Error(slug);D.push({ad,il,slug,konum:[la,ln],id,mrk:x==0,V:coz(q.v[x])})})}
+const say={};for(const d of D)say[d.ad]=(say[d.ad]||0)+1;
+const uz=(a,b)=>Math.hypot(a.konum[0]-b.konum[0],(a.konum[1]-b.konum[1])*.78);
 const dk=s=>{const[a,b]=s.split(':');return a*60+ +b},sa=m=>String(Math.floor(m/60)).padStart(2,0)+':'+String(m%60).padStart(2,0),sure=m=>`${Math.floor(m/60)} saat ${m%60} dakika`;
-const fark=(x,ne)=>x==0?`aynı dakikada`:`${Math.abs(x)} dakika ${x<0?'önce':'sonra'}`;
+const fark=x=>x==0?`merkezle aynı dakikada`:`merkezden ${Math.abs(x)} dakika ${x<0?'önce':'sonra'}`;
 // -da/-de, -dan/-den, -nın ekleri: son ünlü ve son harfe göre
-const ek=(ad)=>{const u=[...ad.toLocaleLowerCase('tr')].filter(c=>'aeıioöuü'.includes(c)).pop(),ince='eiöü'.includes(u),sert='fstkçşhp'.includes(ad.slice(-1)),unlu='aeıioöuü'.includes(ad.slice(-1)),d=sert?'t':'d';return{de:`${ad}’${d}${ince?'e':'a'}`,den:`${ad}’${d}${ince?'en':'an'}`,in:`${ad}’${unlu?'n':''}${{a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[u]}n`}};
+const ek=(ad)=>{const u=[...ad.toLocaleLowerCase('tr')].filter(c=>'aeıioöuü'.includes(c)).pop(),ince='eiöü'.includes(u),sert='fstkçşhp'.includes(ad.slice(-1)),unlu='aeıioöuü'.includes(ad.slice(-1)),iy=/(oğlu|pazarı|yeri|başı|dağı|hanı|altı|özü|adası|yolu|düzü|önü|yüzü|içi|ovası|şehri|madeni|ereğlisi|eli)$/i.test(ad)&&ad!='Dereli',d=iy?'nd':sert?'t':'d';return{de:`${ad}’${d}${ince?'e':'a'}`,den:`${ad}’${d}${ince?'en':'an'}`,in:`${ad}’${unlu?'n':''}${{a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[u]}n`}};
 const AY=(i)=>new Date(Date.UTC(2027,1,8+i)),t=(i,o)=>AY(i).toLocaleDateString('tr-TR',{...o,timeZone:'UTC'});
 const iller={};
-for(const[slug,d]of Object.entries(D)){const V=d.v.map(x=>x.split(' ').map(dk));if(V.length!=29||V.some(v=>v.length!=6||v.some((m,i)=>!(m>0)||i&&m<=v[i-1])))throw Error('Bozuk tablo: '+slug);
+for(const d of D){const{slug,V}=d;if(V.length!=29||V.some(v=>v.length!=6||v.some((m,i)=>!(m>0)||i&&m<=v[i-1])))throw Error('Bozuk tablo: '+slug);
  let s=oku(`imsakiye/${d.il}/index.html`);const ilad=s.match(/<h1>(.*?) imsakiyesi/)[1],E=ek(d.ad),I=ek(ilad),url=`https://felahvakti.com/imsakiye/${d.il}/${slug}/`;
  const B=JSON.parse(s.match(/const B=(\[\[.*?\]\])/)[1]),f=V[0][4]-B[0][4],fi=V[0][0]-B[0][0],ilk=V[0],sn=V[28],kg=V[25];
- const title=`${d.ad} iftar vakti 2027: imsakiye ve sahur saatleri`,desc=`${d.ad} (${ilad}) Ramazan 2027 imsakiyesi. İlk sahur ${sa(ilk[0])}, ilk iftar ${sa(ilk[4])}. İftara canlı geri sayım ve 29 günün vakitleri.`;
+ const title=`${d.ad} iftar vakti 2027${say[d.ad]>1?` (${ilad})`:''}: imsakiye ve sahur saatleri`,desc=`${d.ad} (${ilad}) Ramazan 2027 imsakiyesi. İlk sahur ${sa(ilk[0])}, ilk iftar ${sa(ilk[4])}. İftara canlı geri sayım ve 29 günün vakitleri.`;
  (iller[d.il]??=[]).push([slug,d.ad]);
  const kafa=s.slice(0,s.indexOf('<main>')).replace(/<title>.*?<\/title>/,`<title>${title}</title>`).replace(/(name="description" content=")[^"]*/,`$1${desc}`).replace(/(og:title" content=")[^"]*/,`$1${title}`).replace(/(og:description" content=")[^"]*/,`$1${desc}`).replaceAll(`https://felahvakti.com/imsakiye/${d.il}/`,url).replace('<a class="btn bos" href="/imsakiye/">Bütün iller</a>',`<a class="btn bos" href="/imsakiye/${d.il}/">${ilad}</a>`);
  const ld={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['81 il imsakiyesi','https://felahvakti.com/imsakiye/'],[ilad,`https://felahvakti.com/imsakiye/${d.il}/`],[d.ad,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))};
@@ -20,16 +24,16 @@ for(const[slug,d]of Object.entries(D)){const V=d.v.map(x=>x.split(' ').map(dk));
 <div class="w"><section id="bugun"><h2>${E.de} bugün namaz vakitleri</h2><p class="mut" id="bt"></p><ol id="bug"></ol></section>
 <h2>${d.ad} iftar ve sahur saatleri</h2><div class="tb"><table><thead><tr><th>Gün</th><th>Tarih</th><th>İmsak</th><th>İftar</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Yatsı</th></tr></thead><tbody>${tablo}</tbody></table></div>
 <div class="tus"><button class="btn" id="res">Resim olarak kaydet</button><button class="btn bos" onclick="print()">Yazdır</button><a class="btn bos" href="https://wa.me/?text=${encodeURIComponent(`${d.ad} Ramazan 2027 imsakiyesi: ${url}`)}">WhatsApp’ta paylaş</a></div>
-<p class="mut">Saatler ${d.ad} için Diyanet’in yayımladığı 2027 vakitleridir. Kaynak: <a href="${d.kaynak}">Diyanet namaz vakitleri, ${d.ad}</a>.</p>
-<section class="gz"><h2>${E.de} iftar ${ilad} merkezden farklı mı?</h2><p>${f||fi?`Evet, az da olsa farklı. İlk gün ${E.de} iftar ${sa(ilk[4])}, ${ilad} merkezde ${sa(B[0][4])}. Yani ${d.ad} orucunu merkezden ${fark(f)} açar. Sahur da ${sa(ilk[0])} olunca, merkezden ${fark(fi)} biter.`:`Hayır, ilk gün iftar da sahur da ${ilad} merkezle aynı dakikadadır.`}</p>
+<p class="mut">${d.mrk?`Diyanet ${d.ad} için ${ilad} merkezin vakitlerini verir.`:`Saatler ${d.ad} için Diyanet’in yayımladığı 2027 vakitleridir.`} Kaynak: <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR/${d.id}">Diyanet namaz vakitleri</a>.</p>
+<section class="gz"><h2>${E.de} iftar ${ilad} merkezden farklı mı?</h2><p>${f||fi?`Evet, az da olsa farklı. İlk gün ${E.de} iftar ${sa(ilk[4])}, ${ilad} merkezde ${sa(B[0][4])}. Yani ${d.ad} orucunu ${fark(f)} açar. Sahur da ${sa(ilk[0])} olunca, ${fark(fi)} biter.`:d.mrk?`Hayır, aynı. Diyanet ${d.ad} için ayrı vakit yayımlamaz, ${ilad} merkezin vakitleri geçerlidir. İlk gün iftar ${sa(ilk[4])}, sahur ${sa(ilk[0])} saatindedir.`:`Hayır, ilk gün iftar da sahur da ${ilad} merkezle aynı dakikadadır.`}</p>
 <h2>${E.de} oruç kaç saat sürüyor?</h2><p>İlk gün oruç ${sure(ilk[4]-ilk[0])}, son gün ${sure(sn[4]-sn[0])} sürer. Günler uzadığı için iftar ${sa(ilk[4])} saatinden ${sa(sn[4])} saatine kayar, sahur da ${sa(ilk[0])} yerine ${sa(sn[0])} olunca biter.</p>
 <h2>${E.de} Kadir Gecesi ve bayram ne zaman?</h2><p>Kadir Gecesi 5 Mart Cuma akşamıdır. O gün ${E.de} iftar ${sa(kg[4])}, yatsı ${sa(kg[5])} saatindedir. Arife 8 Mart Pazartesi, Ramazan Bayramı’nın ilk günü 9 Mart Salı’dır.</p>
-<h2>Diğer yerlerin imsakiyesi</h2><ul class="il"><li><a href="/imsakiye/${d.il}/">${ilad} merkez</a></li>@@KOM@@<li><a href="/imsakiye/">81 ilin hepsi</a></li></ul></section></div></main>
-`+ayak+`<script src="/vakit.js"></script><script>const ILCE=${JSON.stringify({ad:d.ad,il:d.il,ilad,slug,konum:d.konum,v:V})}</script><script src="/ilce.js"></script>`+son;
- d.out=out;d.slug=slug}
+<h2>${E.in.replace(/’.*/,'')} yakınındaki ilçeler</h2><ul class="il"><li><a href="/imsakiye/${d.il}/">${ilad} merkez</a></li>${D.filter(x=>x!=d).sort((a,b)=>uz(a,d)-uz(b,d)).slice(0,8).map(x=>`<li><a href="/imsakiye/${x.il}/${x.slug}/">${x.ad}</a></li>`).join('')}<li><a href="/imsakiye/">81 ilin hepsi</a></li></ul></section></div></main>
+`+ayak+`<script src="/vakit.js"></script><script>const ILCE=${JSON.stringify({ad:d.ad,il:d.il,ilad,slug:slug,konum:d.konum,v:V})}</script><script src="/ilce.js"></script>`+son;
+ d.out=out}
 const li=(il,l)=>l.map(([s,a])=>`<li><a href="/imsakiye/${il}/${s}/">${a}</a></li>`).join('');
-for(const d of Object.values(D)){const y=`imsakiye/${d.il}/${d.slug}`;fs.mkdirSync(path.join(K,y),{recursive:true});fs.writeFileSync(path.join(K,y,'index.html'),d.out.replace('@@KOM@@',li(d.il,iller[d.il].filter(x=>x[0]!=d.slug))))}
+for(const d of D){const y=`imsakiye/${d.il}/${d.slug}`;fs.mkdirSync(path.join(K,y),{recursive:true});fs.writeFileSync(path.join(K,y,'index.html'),d.out)}
 // İl sayfasına, imsakiye ana sayfasına ve site haritasına bağlantılar
-for(const[il,l]of Object.entries(iller)){const f=`imsakiye/${il}/index.html`;let s=oku(f).replace(/<!--ilce-->.*?<!--\/ilce-->\n?/s,'');const ad=s.match(/<h1>(.*?) imsakiyesi/)[1],i=s.indexOf(`<h2>${ek(ad).den} çevre illere`);if(i<0)throw Error(il+': yer yok');fs.writeFileSync(path.join(K,f),s.slice(0,i)+`<!--ilce--><h2>${ek(ad).in} ilçeleri</h2><ul class="il">${li(il,l)}</ul><!--/ilce-->\n`+s.slice(i))}
-{const f='imsakiye/index.html';let s=oku(f).replace(/<!--ilce-->.*?<!--\/ilce-->/s,'');const i=s.indexOf('<h2>İlk iftar en erken nerede?');fs.writeFileSync(path.join(K,f),s.slice(0,i)+`<!--ilce--><h2>İlçeler</h2><ul class="il">${Object.entries(iller).map(([il,l])=>li(il,l)).join('')}</ul><!--/ilce-->`+s.slice(i))}
-{let s=oku('sitemap.xml').replace(/<url><loc>https:\/\/felahvakti\.com\/imsakiye\/[^/<]+\/[^/<]+\/<\/loc><\/url>/g,'');fs.writeFileSync(path.join(K,'sitemap.xml'),s.replace('</urlset>',Object.values(D).map(d=>`<url><loc>https://felahvakti.com/imsakiye/${d.il}/${d.slug}/</loc></url>`).join('')+'</urlset>'))}
+for(const[il,l]of Object.entries(iller)){const f=`imsakiye/${il}/index.html`;let s=oku(f).replace(/<!--ilce-->.*?<!--\/ilce-->\n?/s,'');const ad=s.match(/<h1>(.*?) imsakiyesi/)[1],i=s.search(/<h2>[^<]* çevre illere/);if(i<0)throw Error(il+': yer yok');fs.writeFileSync(path.join(K,f),s.slice(0,i)+`<!--ilce--><h2>${ek(ad).in} ilçeleri</h2><ul class="il">${li(il,l)}</ul><!--/ilce-->\n`+s.slice(i))}
+{const f='imsakiye/index.html';let s=oku(f).replace(/<!--ilce-->.*?<!--\/ilce-->/s,'');fs.writeFileSync(path.join(K,f),s)}
+{let s=oku('sitemap.xml').replace(/<url><loc>https:\/\/felahvakti\.com\/imsakiye\/[^/<]+\/[^/<]+\/<\/loc><\/url>/g,'');fs.writeFileSync(path.join(K,'sitemap.xml'),s.replace('</urlset>',D.map(d=>`<url><loc>https://felahvakti.com/imsakiye/${d.il}/${d.slug}/</loc></url>`).join('')+'</urlset>'))}
